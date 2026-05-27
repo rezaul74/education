@@ -1,0 +1,113 @@
+export default function BanglaHisabSoftware() {
+  const transactions = [
+    { id: 1, type: 'আয়', title: 'পণ্যের বিক্রি', amount: 15000, date: '26-05-2026' },
+    { id: 2, type: 'খরচ', title: 'দোকান ভাড়া', amount: 5000, date: '26-05-2026' },
+    { id: 3, type: 'আয়', title: 'মোবাইল রিচার্জ', amount: 3000, date: '25-05-2026' },
+    { id: 4, type: 'খরচ', title: 'বিদ্যুৎ বিল', amount: 1200, date: '24-05-2026' },
+  ];
+
+  const totalIncome = transactions
+    .filter((t) => t.type === 'আয়')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const totalExpense = transactions
+    .filter((t) => t.type === 'খরচ')
+    .reduce((sum, t) => sum + t.amount, 0);
+
+  const balance = totalIncome - totalExpense;
+
+  return (
+    <div className="min-h-screen bg-gray-100 p-6">
+      <div className="max-w-6xl mx-auto">
+        <div className="bg-white rounded-3xl shadow-lg p-6 mb-6">
+          <h1 className="text-4xl font-bold text-center text-blue-700 mb-2">
+            বাংলা হিসাব সফ্টওয়ার
+          </h1>
+          <p className="text-center text-gray-500">
+            সহজ আয়-ব্যয়ের হিসাব রাখার ডেমো সফ্টওয়ার
+          </p>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-5 mb-6">
+          <div className="bg-green-500 text-white rounded-3xl p-5 shadow-lg">
+            <h2 className="text-xl font-semibold">মোট আয়</h2>
+            <p className="text-3xl font-bold mt-3">৳ {totalIncome}</p>
+          </div>
+
+          <div className="bg-red-500 text-white rounded-3xl p-5 shadow-lg">
+            <h2 className="text-xl font-semibold">মোট খরচ</h2>
+            <p className="text-3xl font-bold mt-3">৳ {totalExpense}</p>
+          </div>
+
+          <div className="bg-blue-600 text-white rounded-3xl p-5 shadow-lg">
+            <h2 className="text-xl font-semibold">বর্তমান ব্যালেন্স</h2>
+            <p className="text-3xl font-bold mt-3">৳ {balance}</p>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-3xl shadow-lg p-6 mb-6">
+          <h2 className="text-2xl font-bold mb-4 text-gray-700">
+            নতুন হিসাব যোগ করুন
+          </h2>
+
+          <div className="grid md:grid-cols-4 gap-4">
+            <input
+              type="text"
+              placeholder="বিবরণ লিখুন"
+              className="border rounded-2xl p-3 outline-none focus:ring-2 focus:ring-blue-400"
+            />
+
+            <input
+              type="number"
+              placeholder="টাকার পরিমাণ"
+              className="border rounded-2xl p-3 outline-none focus:ring-2 focus:ring-blue-400"
+            />
+
+            <select className="border rounded-2xl p-3 outline-none focus:ring-2 focus:ring-blue-400">
+              <option>আয়</option>
+              <option>খরচ</option>
+            </select>
+
+            <button className="bg-blue-600 hover:bg-blue-700 text-white rounded-2xl p-3 font-semibold transition">
+              হিসাব সংরক্ষণ
+            </button>
+          </div>
+        </div>
+
+        <div className="bg-white rounded-3xl shadow-lg p-6 overflow-auto">
+          <h2 className="text-2xl font-bold mb-4 text-gray-700">
+            হিসাবের তালিকা
+          </h2>
+
+          <table className="w-full border-collapse">
+            <thead>
+              <tr className="bg-gray-200 text-left">
+                <th className="p-3 rounded-l-2xl">তারিখ</th>
+                <th className="p-3">বিবরণ</th>
+                <th className="p-3">ধরণ</th>
+                <th className="p-3 rounded-r-2xl">টাকা</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {transactions.map((item) => (
+                <tr key={item.id} className="border-b hover:bg-gray-50 transition">
+                  <td className="p-3">{item.date}</td>
+                  <td className="p-3">{item.title}</td>
+                  <td
+                    className={`p-3 font-semibold ${
+                      item.type === 'আয়' ? 'text-green-600' : 'text-red-600'
+                    }`}
+                  >
+                    {item.type}
+                  </td>
+                  <td className="p-3">৳ {item.amount}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
